@@ -834,4 +834,4 @@ The application uses **Socket.io** for real-time updates:
 - ✅ Initial release
 - ✅ Basic reporting system
 - ✅ Admin dashboard
-- ✅ Real-time updates
+- ✅ Real-time updates.
