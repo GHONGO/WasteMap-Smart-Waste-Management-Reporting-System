@@ -125,6 +125,7 @@ export const updateReportStatus = async (req, res) => {
       return res.status(404).json({ message: 'Report not found' });
     }
 
+    if (req.file) report.afterImage = await uploadToCloudinary(req.file);
     report.status = status || report.status;
 
     if (status === 'completed') {

@@ -162,6 +162,7 @@ export const requestPasswordReset = async (req, res) => {
 export const changePassword = async (req, res) => {
   try {
     const { oldPassword, newPassword } = req.body;
+    if (req.user.isDemo) return res.status(403).json({ message: 'Disabled in the demo' });
 
     if (!oldPassword || !newPassword) {
       return res.status(400).json({ message: 'Please provide both old and new password' });

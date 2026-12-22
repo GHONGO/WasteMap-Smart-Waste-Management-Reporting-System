@@ -25,6 +25,7 @@ const userSchema = new mongoose.Schema(
       enum: ['citizen', 'admin', 'worker', 'superadmin'],
       default: 'citizen',
     },
+    isDemo: { type: Boolean, default: false },
     phone: {
       type: String,
       trim: true,

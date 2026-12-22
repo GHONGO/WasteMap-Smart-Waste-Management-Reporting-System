@@ -39,6 +39,7 @@ const reportSchema = new mongoose.Schema(
         publicId: String,
       },
     ],
+    afterImage: { url: String, publicId: String },
     status: {
       type: String,
       enum: ['pending', 'assigned', 'in-progress', 'completed', 'cancelled'],

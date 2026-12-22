@@ -18,6 +18,8 @@ const router = express.Router();
 
 router.use(protect);
 router.use(admin);
+// demo accounts are public: they may look, but not change users or teams
+router.use((req, res, next) => (req.user.isDemo && req.method !== 'GET' ? res.status(403).json({ message: 'Disabled in the demo' }) : next()));
 
 router.get('/dashboard', getDashboardStats);
 router.get('/users', getUsers);
