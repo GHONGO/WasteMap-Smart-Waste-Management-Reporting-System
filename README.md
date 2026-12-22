@@ -417,6 +417,25 @@ npm run dev
 
 ✅ Frontend will run on `http://localhost:5173`
 
+### Optional: Seed a Disposable Demo Database
+
+The demo seeder only runs when `DEMO_SEED=true` and the MongoDB database name contains `demo`. Point it at a separate local/demo database, never your production database:
+
+```bash
+cd backend
+MONGODB_URI=mongodb://127.0.0.1:27017/wastemap-demo DEMO_SEED=true node scripts/seed-demo.js
+```
+
+Demo accounts use the password `demo1234`:
+
+- `resident@demo.wastemap`
+- `coordinator@demo.wastemap`
+- `worker.a@demo.wastemap`
+- `worker.b@demo.wastemap`
+- `superadmin@demo.wastemap`
+
+The seed creates two cleanup teams and reports across pending, assigned, in-progress, completed, and cancelled statuses. Seeded reports are upserted, so rerunning the command refreshes these demo records without deleting other reports.
+
 ### Step 4: Create Initial Users
 
 #### Create a Superadmin User (One-Time Setup)
