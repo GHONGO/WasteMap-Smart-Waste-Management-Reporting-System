@@ -77,11 +77,10 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary-50 via-white to-primary-100">
-      <div className="max-w-md w-full bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-primary-200/50 animate-fade-in">
+    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
+      <div className="max-w-md w-full bg-white/90 backdrop-blur-sm rounded-lg shadow-md p-8 border border-primary-200/50">
         <div className="text-center mb-8">
-          <div className="text-6xl mb-4 animate-bounce-slow">🗑️</div>
-          <h2 className="text-4xl font-bold bg-gradient-to-r from-primary-600 to-primary-500 bg-clip-text text-transparent mb-2">
+                    <h2 className="text-4xl font-bold text-slate-900 mb-2">
             Welcome Back
           </h2>
           <p className="text-secondary-600">Login to your WasteMap account</p>
@@ -89,7 +88,7 @@ const Login = () => {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              📧 Email
+              Email
             </label>
             <input
               type="email"
@@ -97,13 +96,13 @@ const Login = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+              className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
               placeholder="Enter your email"
             />
           </div>
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              🔒 Password
+              Password
             </label>
             <input
               type="password"
@@ -111,22 +110,21 @@ const Login = () => {
               value={formData.password}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+              className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
               placeholder="Enter your password"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="w-full bg-primary-700 text-white py-3 rounded-lg font-semibold shadow-sm  hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
           >
             {loading ? (
               <span className="flex items-center justify-center">
-                <span className="animate-spin mr-2">⏳</span>
-                Logging in...
+                                Logging in...
               </span>
             ) : (
-              '🚀 Login'
+              'Login'
             )}
           </button>
         </form>
@@ -136,7 +134,7 @@ const Login = () => {
               onClick={() => setShowResetModal(true)}
               className="text-primary-600 font-semibold hover:text-primary-700 hover:underline transition-colors text-sm"
             >
-              🔑 Forgot Password?
+              Forgot Password?
             </button>
           </p>
           <p className="text-center text-sm text-secondary-600">
@@ -151,10 +149,9 @@ const Login = () => {
       {/* Password Reset Modal */}
       {showResetModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full border border-primary-200">
+          <div className="bg-white rounded-lg shadow-md p-8 max-w-md w-full border border-primary-200">
             <div className="text-center mb-6">
-              <div className="text-5xl mb-4">🔑</div>
-              <h2 className="text-2xl font-bold text-secondary-800 mb-2">Request Password Reset</h2>
+                            <h2 className="text-2xl font-bold text-secondary-800 mb-2">Request Password Reset</h2>
               <p className="text-secondary-600 text-sm">
                 Enter your email address. The superadmin will be notified and will reset your password.
               </p>
@@ -162,14 +159,14 @@ const Login = () => {
             <form onSubmit={handleRequestPasswordReset} className="space-y-4">
               <div>
                 <label className="block text-sm font-semibold text-secondary-700 mb-2">
-                  📧 Email Address
+                  Email Address
                 </label>
                 <input
                   type="email"
                   value={resetEmail}
                   onChange={(e) => setResetEmail(e.target.value)}
                   required
-                  className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+                  className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
                   placeholder="Enter your email"
                 />
               </div>
@@ -180,14 +177,14 @@ const Login = () => {
                     setShowResetModal(false);
                     setResetEmail('');
                   }}
-                  className="flex-1 px-4 py-3 border-2 border-secondary-300 text-secondary-700 rounded-xl font-semibold hover:bg-secondary-50 transition-all duration-300"
+                  className="flex-1 px-4 py-3 border-2 border-secondary-300 text-secondary-700 rounded-lg font-semibold hover:bg-secondary-50 transition-all duration-300"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={resetLoading}
-                  className="flex-1 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                  className="flex-1 bg-primary-700 text-white py-3 rounded-lg font-semibold shadow-sm  hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
                   {resetLoading ? 'Submitting...' : 'Submit Request'}
                 </button>

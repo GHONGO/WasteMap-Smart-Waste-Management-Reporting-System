@@ -60,24 +60,24 @@ const TeamManagement = ({ teams, users, onTeamUpdated }) => {
   const workerUsers = users.filter(user => user.role === 'worker');
 
   return (
-    <div className="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg p-6 border border-primary-200">
+    <div className="bg-white/90 backdrop-blur-sm rounded-lg shadow-sm p-6 border border-primary-200">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold text-secondary-800 flex items-center">
-          <span className="text-3xl mr-3">👷</span> Team Management
+          Team Management
         </h2>
         <button
           onClick={() => setShowCreateForm(true)}
-          className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+          className="bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold shadow-sm  transition-all duration-300"
         >
-          ➕ Create Team
+          Create Team
         </button>
       </div>
 
       {/* Create/Edit Form */}
       {(showCreateForm || editingTeam) && (
-        <div className="mb-6 p-6 bg-gradient-to-r from-primary-50 to-white rounded-xl border-2 border-primary-200 shadow-md">
+        <div className="mb-6 p-6 bg-slate-50 rounded-lg border-2 border-primary-200 shadow-md">
           <h3 className="text-xl font-bold text-secondary-800 mb-5 flex items-center">
-            <span className="text-2xl mr-2">{editingTeam ? '✏️' : '➕'}</span>
+            <span className="text-2xl mr-2">{editingTeam ? '' : ''}</span>
             {editingTeam ? 'Edit Team' : 'Create New Team'}
           </h3>
           <form onSubmit={editingTeam ? handleUpdateTeam : handleCreateTeam} className="space-y-4">
@@ -129,15 +129,15 @@ const TeamManagement = ({ teams, users, onTeamUpdated }) => {
               <button
                 type="button"
                 onClick={cancelEdit}
-                className="px-6 py-3 bg-secondary-200 hover:bg-secondary-300 text-secondary-800 rounded-xl font-semibold shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300"
+                className="px-6 py-3 bg-secondary-200 hover:bg-secondary-300 text-secondary-800 rounded-lg font-semibold shadow-md hover:shadow-sm  transition-all duration-300"
               >
-                ❌ Cancel
+                Cancel
               </button>
               <button
                 type="submit"
-                className="px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                className="px-6 py-3 bg-primary-700 text-white rounded-lg font-semibold shadow-sm  transition-all duration-300"
               >
-                {editingTeam ? '💾 Update Team' : '🚀 Create Team'}
+                {editingTeam ? 'Update Team' : 'Create Team'}
               </button>
             </div>
           </form>
@@ -147,7 +147,7 @@ const TeamManagement = ({ teams, users, onTeamUpdated }) => {
       {/* Teams List */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {teams.map((team) => (
-          <div key={team._id} className="bg-gradient-to-r from-primary-50 to-white rounded-xl p-4 border-2 border-primary-200 shadow-md hover:shadow-lg transition-all duration-300">
+          <div key={team._id} className="bg-slate-50 rounded-lg p-4 border-2 border-primary-200 shadow-md hover:shadow-sm transition-all duration-300">
             <div className="flex justify-between items-start mb-3">
               <h3 className="text-lg font-bold text-secondary-800">{team.name}</h3>
               <div className="flex space-x-2">
@@ -155,7 +155,7 @@ const TeamManagement = ({ teams, users, onTeamUpdated }) => {
                   onClick={() => startEdit(team)}
                   className="text-primary-600 hover:text-primary-700 font-semibold px-2 py-1 rounded-lg hover:bg-primary-50 transition-all duration-300"
                 >
-                  ✏️
+                  
                 </button>
               </div>
             </div>
@@ -190,8 +190,7 @@ const TeamManagement = ({ teams, users, onTeamUpdated }) => {
         ))}
         {teams.length === 0 && (
           <div className="col-span-full text-center py-8 text-secondary-600">
-            <div className="text-4xl mb-2">👷</div>
-            <p>No teams created yet. Create your first team!</p>
+                        <p>No teams created yet. Create your first team!</p>
           </div>
         )}
       </div>

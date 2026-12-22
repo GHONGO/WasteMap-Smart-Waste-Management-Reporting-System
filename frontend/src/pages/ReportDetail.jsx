@@ -106,10 +106,9 @@ const ReportDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-white">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="text-center">
-          <div className="text-6xl mb-4 animate-bounce-slow">📄</div>
-          <div className="text-primary-600 font-semibold text-lg">Loading report...</div>
+                    <div className="text-primary-600 font-semibold text-lg">Loading report...</div>
         </div>
       </div>
     );
@@ -131,7 +130,7 @@ const ReportDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-primary-100 py-8">
+    <div className="min-h-screen bg-slate-50 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <button
           onClick={() => navigate('/reports')}
@@ -140,30 +139,30 @@ const ReportDetail = () => {
           <span className="mr-2 group-hover:-translate-x-1 transition-transform">←</span> Back to Reports
         </button>
 
-        <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-primary-200">
+        <div className="bg-white/90 backdrop-blur-sm rounded-lg shadow-md p-8 border border-primary-200">
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-primary-600 to-primary-500 bg-clip-text text-transparent mb-2">
-                📄 Report Details
+              <h1 className="text-4xl font-bold text-slate-900 mb-2">
+                Report Details
               </h1>
               <p className="text-secondary-600">View and manage report information</p>
             </div>
-            <span className={`px-4 py-2 rounded-xl text-sm font-semibold shadow-md ${getStatusColor(report.status)}`}>
+            <span className={`px-4 py-2 rounded-lg text-sm font-semibold shadow-md ${getStatusColor(report.status)}`}>
               {report.status}
             </span>
           </div>
 
           <div className="space-y-6">
-            <div className="bg-gradient-to-r from-primary-50 to-white p-5 rounded-xl border border-primary-200">
+            <div className="bg-slate-50 p-5 rounded-lg border border-primary-200">
               <h2 className="text-xl font-bold text-secondary-800 mb-3 flex items-center">
-                <span className="text-2xl mr-2">📝</span> Description
+                Description
               </h2>
               <p className="text-secondary-700 leading-relaxed">{report.description}</p>
             </div>
 
-            <div className="bg-gradient-to-r from-primary-50 to-white p-5 rounded-xl border border-primary-200">
+            <div className="bg-slate-50 p-5 rounded-lg border border-primary-200">
               <h2 className="text-xl font-bold text-secondary-800 mb-3 flex items-center">
-                <span className="text-2xl mr-2">📍</span> Location
+                Location
               </h2>
               <p className="text-secondary-700 font-medium mb-2">
                 {report.address || `${report.location.coordinates[1]}, ${report.location.coordinates[0]}`}
@@ -173,11 +172,11 @@ const ReportDetail = () => {
               </p>
             </div>
 
-            <div className="bg-gradient-to-r from-primary-50 to-white p-5 rounded-xl border border-primary-200">
+            <div className="bg-slate-50 p-5 rounded-lg border border-primary-200">
               <h2 className="text-xl font-bold text-secondary-800 mb-3 flex items-center">
-                <span className="text-2xl mr-2">🎯</span> Priority
+                Priority
               </h2>
-              <span className={`px-4 py-2 rounded-xl text-sm font-semibold shadow-md inline-block ${
+              <span className={`px-4 py-2 rounded-lg text-sm font-semibold shadow-md inline-block ${
                 report.priority === 'high' ? 'bg-red-100 text-red-800 border border-red-300' :
                 report.priority === 'medium' ? 'bg-yellow-100 text-yellow-800 border border-yellow-300' :
                 'bg-green-100 text-green-800 border border-green-300'
@@ -187,13 +186,13 @@ const ReportDetail = () => {
             </div>
 
             {report.images && report.images.length > 0 && (
-              <div className="bg-gradient-to-r from-primary-50 to-white p-5 rounded-xl border border-primary-200">
+              <div className="bg-slate-50 p-5 rounded-lg border border-primary-200">
                 <h2 className="text-xl font-bold text-secondary-800 mb-4 flex items-center">
-                  <span className="text-2xl mr-2">📸</span> Images
+                  Images
                 </h2>
                 <div className="grid grid-cols-2 gap-4">
                   {report.images.map((img, index) => (
-                    <div key={index} className="overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    <div key={index} className="overflow-hidden rounded-lg shadow-sm transition-all duration-300 ">
                       <img
                         src={img.url}
                         alt={`Report ${index + 1}`}
@@ -205,28 +204,28 @@ const ReportDetail = () => {
               </div>
             )}
 
-            <div className="border-t border-primary-200 pt-4 bg-primary-50 p-4 rounded-xl">
+            <div className="border-t border-primary-200 pt-4 bg-primary-50 p-4 rounded-lg">
               <p className="text-sm text-secondary-600 font-medium mb-1">
-                📅 Created: {new Date(report.createdAt).toLocaleString()}
+                Created: {new Date(report.createdAt).toLocaleString()}
               </p>
               {report.reporter && (
                 <p className="text-sm text-secondary-600 font-medium">
-                  👤 Reported by: <span className="font-semibold text-primary-600">{report.reporter.name}</span>
+                  Reported by: <span className="font-semibold text-primary-600">{report.reporter.name}</span>
                 </p>
               )}
             </div>
 
             {(isAdmin || isWorker) && (
-              <div className="border-t border-primary-200 pt-6 space-y-4 bg-gradient-to-r from-primary-50 to-white p-5 rounded-xl">
+              <div className="border-t border-primary-200 pt-6 space-y-4 bg-slate-50 p-5 rounded-lg">
                 <h2 className="text-xl font-bold text-secondary-800 flex items-center mb-4">
-                  <span className="text-2xl mr-2">⚙️</span> Admin Actions
+                  Admin Actions
                 </h2>
                 
                 {isAdmin && (
                   <>
                     <div className="mb-4">
                       <label className="block text-sm font-semibold text-secondary-700 mb-2">
-                        👷 Assign Team
+                        Assign Team
                       </label>
                       <select
                         onChange={(e) => {
@@ -235,7 +234,7 @@ const ReportDetail = () => {
                           }
                         }}
                         value={report.assignedTeam?._id || ''}
-                        className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium"
+                        className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium"
                       >
                         <option value="">Select a team</option>
                         {teams.map((team) => (
@@ -247,7 +246,7 @@ const ReportDetail = () => {
                     </div>
                     <div className="mb-4">
                       <label className="block text-sm font-semibold text-secondary-700 mb-2">
-                        👤 Assign Worker(s)
+                        Assign Worker(s)
                       </label>
                       <select
                         multiple
@@ -258,7 +257,7 @@ const ReportDetail = () => {
                           }
                         }}
                         value={report.assignedTo?.map(w => w._id) || []}
-                        className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium min-h-[100px]"
+                        className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium min-h-[100px]"
                       >
                         {workers.map((worker) => (
                           <option key={worker._id} value={worker._id}>
@@ -282,21 +281,21 @@ const ReportDetail = () => {
 
                 <div>
                   <label className="block text-sm font-semibold text-secondary-700 mb-2">
-                    📝 Update Status
+                    Update Status
                   </label>
                   <textarea
                     value={statusNote}
                     onChange={(e) => setStatusNote(e.target.value)}
                     placeholder="Add a note (optional)"
                     rows={3}
-                    className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white mb-3 resize-none"
+                    className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white mb-3 resize-none"
                   />
                   <div className="flex flex-wrap gap-2">
                     {['pending', 'assigned', 'in-progress', 'completed', 'cancelled'].map((status) => (
                       <button
                         key={status}
                         onClick={() => handleStatusUpdate(status)}
-                        className="px-4 py-2 bg-white hover:bg-primary-50 text-secondary-700 border-2 border-primary-200 hover:border-primary-400 rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300"
+                        className="px-4 py-2 bg-white hover:bg-primary-50 text-secondary-700 border-2 border-primary-200 hover:border-primary-400 rounded-lg text-sm font-semibold shadow-md hover:shadow-sm  transition-all duration-300"
                       >
                         Mark as {status}
                       </button>
@@ -309,14 +308,14 @@ const ReportDetail = () => {
             {report.notes && report.notes.length > 0 && (
               <div className="border-t border-primary-200 pt-6">
                 <h2 className="text-xl font-bold text-secondary-800 mb-4 flex items-center">
-                  <span className="text-2xl mr-2">💬</span> Notes
+                  Notes
                 </h2>
                 <div className="space-y-3">
                   {report.notes.map((note, index) => (
-                    <div key={index} className="bg-gradient-to-r from-primary-50 to-white p-4 rounded-xl border border-primary-200 shadow-md hover:shadow-lg transition-all duration-300">
+                    <div key={index} className="bg-slate-50 p-4 rounded-lg border border-primary-200 shadow-md hover:shadow-sm transition-all duration-300">
                       <p className="text-sm text-secondary-700 mb-2">{note.note}</p>
                       <p className="text-xs text-secondary-500 font-medium">
-                        👤 {note.user?.name} - 📅 {new Date(note.createdAt).toLocaleString()}
+                        {note.user?.name} - {new Date(note.createdAt).toLocaleString()}
                       </p>
                     </div>
                   ))}

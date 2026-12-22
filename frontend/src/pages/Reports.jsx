@@ -65,34 +65,33 @@ const Reports = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-white">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="text-center">
-          <div className="text-6xl mb-4 animate-bounce-slow">📋</div>
-          <div className="text-primary-600 font-semibold text-lg">Loading reports...</div>
+                    <div className="text-primary-600 font-semibold text-lg">Loading reports...</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-primary-100 py-8">
+    <div className="min-h-screen bg-slate-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-600 to-primary-500 bg-clip-text text-transparent mb-4">
-            📋 My Reports
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+            My Reports
           </h1>
           <p className="text-secondary-600 text-lg mb-6">View and manage all your waste reports</p>
           
-          <div className="bg-white/90 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-primary-200 flex flex-wrap gap-4">
+          <div className="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-sm border border-primary-200 flex flex-wrap gap-4">
             <div>
               <label className="block text-sm font-semibold text-secondary-700 mb-2">
-                📊 Status
+                Status
               </label>
               <select
                 name="status"
                 value={filters.status}
                 onChange={handleFilterChange}
-                className="px-4 py-2.5 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium"
+                className="px-4 py-2.5 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium"
               >
                 <option value="">All</option>
                 <option value="pending">Pending</option>
@@ -104,13 +103,13 @@ const Reports = () => {
             </div>
             <div>
               <label className="block text-sm font-semibold text-secondary-700 mb-2">
-                🎯 Priority
+                Priority
               </label>
               <select
                 name="priority"
                 value={filters.priority}
                 onChange={handleFilterChange}
-                className="px-4 py-2.5 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium"
+                className="px-4 py-2.5 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium"
               >
                 <option value="">All</option>
                 <option value="low">Low</option>
@@ -122,9 +121,8 @@ const Reports = () => {
         </div>
 
         {reports.length === 0 ? (
-          <div className="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg p-12 text-center border border-primary-200">
-            <div className="text-6xl mb-4">📭</div>
-            <p className="text-secondary-600 text-lg font-semibold">No reports found</p>
+          <div className="bg-white/90 backdrop-blur-sm rounded-lg shadow-sm p-12 text-center border border-primary-200">
+                        <p className="text-secondary-600 text-lg font-semibold">No reports found</p>
             <p className="text-secondary-500 mt-2">Start reporting waste issues to see them here!</p>
           </div>
         ) : (

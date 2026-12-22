@@ -186,10 +186,9 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white/95 backdrop-blur-sm p-6 rounded-xl">
+    <form onSubmit={handleSubmit} className="bg-white/95 backdrop-blur-sm p-6 rounded-lg">
       <div className="mb-6">
-        <div className="text-4xl mb-3">🗑️</div>
-        <h2 className="text-3xl font-bold bg-gradient-to-r from-primary-600 to-primary-500 bg-clip-text text-transparent mb-2">
+                <h2 className="text-3xl font-bold text-slate-900 mb-2">
           Report Waste Issue
         </h2>
         <p className="text-secondary-600 text-sm">Fill in the details below to report a waste problem</p>
@@ -197,7 +196,7 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
       
       <div className="mb-5">
         <label className="block text-sm font-semibold text-secondary-700 mb-2">
-          📝 Description *
+          Description *
         </label>
         <textarea
           name="description"
@@ -205,7 +204,7 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
           onChange={handleChange}
           required
           rows={4}
-          className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white resize-none"
+          className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white resize-none"
           placeholder="Describe the waste issue in detail..."
         />
       </div>
@@ -213,30 +212,30 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
       {/* Location Method Selection */}
       <div className="mb-5">
         <label className="block text-sm font-semibold text-secondary-700 mb-3">
-          📍 Location *
+          Location *
         </label>
         <div className="flex gap-3 mb-3">
           <button
             type="button"
             onClick={() => handleLocationMethodChange('address')}
-            className={`flex-1 px-4 py-2 rounded-xl font-semibold transition-all duration-300 ${
+            className={`flex-1 px-4 py-2 rounded-lg font-semibold transition-all duration-300 ${
               locationMethod === 'address'
-                ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-lg'
+                ? 'bg-primary-700 text-white shadow-sm'
                 : 'bg-secondary-100 text-secondary-700 hover:bg-secondary-200'
             }`}
           >
-            🏠 Enter Address
+            Enter Address
           </button>
           <button
             type="button"
             onClick={() => handleLocationMethodChange('map')}
-            className={`flex-1 px-4 py-2 rounded-xl font-semibold transition-all duration-300 ${
+            className={`flex-1 px-4 py-2 rounded-lg font-semibold transition-all duration-300 ${
               locationMethod === 'map'
-                ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-lg'
+                ? 'bg-primary-700 text-white shadow-sm'
                 : 'bg-secondary-100 text-secondary-700 hover:bg-secondary-200'
             }`}
           >
-            📌 Pin on Map
+            Pin on Map
           </button>
         </div>
 
@@ -249,31 +248,31 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
               onChange={handleChange}
               onBlur={handleAddressBlur}
               required
-              className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+              className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
               placeholder="Enter address (e.g., Nairobi, Kenya or specific street address)"
             />
             {geocoding && (
-              <p className="text-sm text-primary-600 mt-2">🔍 Finding location...</p>
+              <p className="text-sm text-primary-600 mt-2">Finding location...</p>
             )}
             {formData.latitude && formData.longitude && (
               <p className="text-sm text-green-600 mt-2">
-                ✅ Location found: {Number(formData.latitude).toFixed(4)}, {Number(formData.longitude).toFixed(4)}
+                Location found: {Number(formData.latitude).toFixed(4)}, {Number(formData.longitude).toFixed(4)}
               </p>
             )}
           </div>
         ) : (
           <div>
-            <div className="bg-primary-50 border-2 border-primary-200 rounded-xl p-4 mb-3">
+            <div className="bg-primary-50 border-2 border-primary-200 rounded-lg p-4 mb-3">
               <p className="text-sm text-secondary-700 mb-2">
-                📌 <strong>Click on the map</strong> to select the location of the waste issue.
+                <strong>Click on the map</strong> to select the location of the waste issue.
               </p>
               {formData.latitude && formData.longitude ? (
                 <p className="text-sm text-green-600">
-                  ✅ Location selected: {parseFloat(formData.latitude).toFixed(4)}, {parseFloat(formData.longitude).toFixed(4)}
+                  Location selected: {parseFloat(formData.latitude).toFixed(4)}, {parseFloat(formData.longitude).toFixed(4)}
                 </p>
               ) : (
                 <p className="text-sm text-yellow-600">
-                  ⚠️ Please click on the map to select a location
+                  Please click on the map to select a location
                 </p>
               )}
             </div>
@@ -283,7 +282,7 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+                className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
                 placeholder="Address (auto-filled from map location)"
                 readOnly
               />
@@ -297,13 +296,13 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
 
       <div className="mb-5">
         <label className="block text-sm font-semibold text-secondary-700 mb-2">
-          🎯 Priority
+          Priority
         </label>
         <select
           name="priority"
           value={formData.priority}
           onChange={handleChange}
-          className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium"
+          className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white font-medium"
         >
           <option value="low">Low</option>
           <option value="medium">Medium</option>
@@ -313,24 +312,24 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
 
       <div className="mb-5">
         <label className="block text-sm font-semibold text-secondary-700 mb-2">
-          📸 Images
+          Images
         </label>
         <input
           type="file"
           accept="image/*"
           multiple
           onChange={handleImageChange}
-          className="w-full px-4 py-3 border-2 border-dashed border-primary-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-primary-50 hover:bg-primary-100 cursor-pointer"
+          className="w-full px-4 py-3 border-2 border-dashed border-primary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-primary-50 hover:bg-primary-100 cursor-pointer"
         />
         {formData.images.length > 0 && (
           <div className="mt-3 grid grid-cols-3 gap-3">
             {formData.images.map((img, index) => (
               <div key={index} className="relative group">
-                <img src={URL.createObjectURL(img)} alt={`Preview ${index}`} className="w-full h-28 object-cover rounded-xl shadow-md" />
+                <img src={URL.createObjectURL(img)} alt={`Preview ${index}`} className="w-full h-28 object-cover rounded-lg shadow-md" />
                 <button
                   type="button"
                   onClick={() => removeImage(index)}
-                  className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full w-7 h-7 flex items-center justify-center text-sm shadow-lg transform hover:scale-110 transition-all duration-300"
+                  className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full w-7 h-7 flex items-center justify-center text-sm shadow-sm  transition-all duration-300"
                 >
                   ×
                 </button>
@@ -345,23 +344,22 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
           <button
             type="button"
             onClick={onCancel}
-            className="px-6 py-3 bg-secondary-200 hover:bg-secondary-300 text-secondary-800 rounded-xl font-semibold shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300"
+            className="px-6 py-3 bg-secondary-200 hover:bg-secondary-300 text-secondary-800 rounded-lg font-semibold shadow-md hover:shadow-sm  transition-all duration-300"
           >
-            ❌ Cancel
+            Cancel
           </button>
         )}
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+          className="px-6 py-3 bg-primary-700 text-white rounded-lg font-semibold shadow-sm  transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
         >
           {loading ? (
             <span className="flex items-center">
-              <span className="animate-spin mr-2">⏳</span>
-              Submitting...
+                            Submitting...
             </span>
           ) : (
-            '🚀 Submit Report'
+            'Submit Report'
           )}
         </button>
       </div>

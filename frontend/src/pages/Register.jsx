@@ -37,11 +37,10 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary-50 via-white to-primary-100">
-      <div className="max-w-md w-full bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-primary-200/50 animate-fade-in">
+    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
+      <div className="max-w-md w-full bg-white/90 backdrop-blur-sm rounded-lg shadow-md p-8 border border-primary-200/50">
         <div className="text-center mb-8">
-          <div className="text-6xl mb-4 animate-bounce-slow">🗑️</div>
-          <h2 className="text-4xl font-bold bg-gradient-to-r from-primary-600 to-primary-500 bg-clip-text text-transparent mb-2">
+                    <h2 className="text-4xl font-bold text-slate-900 mb-2">
             Join WasteMap
           </h2>
           <p className="text-secondary-600">Create your account and start reporting</p>
@@ -49,7 +48,7 @@ const Register = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              👤 Name
+              Name
             </label>
             <input
               type="text"
@@ -57,13 +56,13 @@ const Register = () => {
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+              className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
               placeholder="Enter your full name"
             />
           </div>
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              📧 Email
+              Email
             </label>
             <input
               type="email"
@@ -71,13 +70,13 @@ const Register = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+              className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
               placeholder="Enter your email"
             />
           </div>
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              🔒 Password
+              Password
             </label>
             <input
               type="password"
@@ -86,35 +85,34 @@ const Register = () => {
               onChange={handleChange}
               required
               minLength={6}
-              className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+              className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
               placeholder="Minimum 6 characters"
             />
           </div>
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              📱 Phone <span className="text-secondary-400 font-normal">(Optional)</span>
+              Phone <span className="text-secondary-400 font-normal">(Optional)</span>
             </label>
             <input
               type="tel"
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              className="w-full px-4 py-3 border-2 border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
+              className="w-full px-4 py-3 border-2 border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-300 bg-white"
               placeholder="Enter your phone number"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="w-full bg-primary-700 text-white py-3 rounded-lg font-semibold shadow-sm  hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
           >
             {loading ? (
               <span className="flex items-center justify-center">
-                <span className="animate-spin mr-2">⏳</span>
-                Registering...
+                                Registering...
               </span>
             ) : (
-              '🚀 Create Account'
+              'Create Account'
             )}
           </button>
         </form>

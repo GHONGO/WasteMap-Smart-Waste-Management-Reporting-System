@@ -19,10 +19,9 @@ const AppRoutes = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-primary-100">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="text-center">
-          <div className="text-6xl mb-4 animate-bounce-slow">🗑️</div>
-          <div className="text-primary-600 font-semibold text-lg">Loading WasteMap...</div>
+                    <div className="text-primary-600 font-semibold text-lg">Loading WasteMap...</div>
         </div>
       </div>
     );

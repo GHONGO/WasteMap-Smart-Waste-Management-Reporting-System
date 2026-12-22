@@ -110,18 +110,17 @@ const MapView = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-white">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="text-center">
-          <div className="text-6xl mb-4 animate-bounce-slow">🗺️</div>
-          <div className="text-primary-600 font-semibold text-lg">Loading map...</div>
+                    <div className="text-primary-600 font-semibold text-lg">Loading map...</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative h-screen bg-gradient-to-br from-primary-50 to-white">
-      <div className="absolute top-4 left-4 z-[1000] bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-2xl border border-primary-200">
+    <div className="relative h-[calc(100dvh-61px)] bg-slate-50">
+      <div className="absolute top-4 left-4 z-[1000] bg-white/90 backdrop-blur-md p-4 rounded-lg shadow-md border border-primary-200">
         <button
           onClick={() => {
             setShowForm(!showForm);
@@ -130,14 +129,14 @@ const MapView = () => {
               setTempMarker(null);
             }
           }}
-          className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+          className="bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold shadow-sm  transition-all duration-300"
         >
-          {showForm ? '❌ Cancel' : '📝 Report Waste Issue'}
+          {showForm ? 'Cancel' : 'Report Waste Issue'}
         </button>
       </div>
 
       {showForm && (
-        <div className="absolute top-24 left-2 right-2 sm:right-auto sm:left-4 z-[1000] sm:w-96 max-h-[70vh] overflow-y-auto bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-primary-200">
+        <div className="absolute bottom-2 left-2 right-2 sm:bottom-auto sm:top-20 sm:right-auto sm:left-4 z-[1000] sm:w-96 max-h-[55%] sm:max-h-[70vh] overflow-y-auto bg-white/95 backdrop-blur-md rounded-lg shadow-md border border-primary-200">
           <ReportForm
             onSubmit={handleSubmitReport}
             onCancel={() => {
@@ -174,7 +173,7 @@ const MapView = () => {
           >
             <Popup>
               <div className="p-2">
-                <p className="text-sm font-semibold text-red-600">📍 Selected Location</p>
+                <p className="text-sm font-semibold text-red-600">Selected Location</p>
                 <p className="text-xs text-gray-600">
                   {tempMarker.lat.toFixed(4)}, {tempMarker.lng.toFixed(4)}
                 </p>

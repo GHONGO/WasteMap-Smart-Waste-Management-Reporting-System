@@ -110,24 +110,24 @@ const UserManagement = ({ users, teams, onUserUpdated, allowRoleCreation = false
   };
 
   return (
-    <div className="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg p-6 border border-primary-200">
+    <div className="bg-white/90 backdrop-blur-sm rounded-lg shadow-sm p-6 border border-primary-200">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold text-secondary-800 flex items-center">
-          <span className="text-3xl mr-3">👥</span> User Management
+          User Management
         </h2>
         <button
           onClick={() => setShowCreateForm(true)}
-          className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+          className="bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold shadow-sm  transition-all duration-300"
         >
-          ➕ Create User
+          Create User
         </button>
       </div>
 
       {/* Create/Edit Form */}
       {(showCreateForm || editingUser) && (
-        <div className="mb-6 p-6 bg-gradient-to-r from-primary-50 to-white rounded-xl border-2 border-primary-200 shadow-md">
+        <div className="mb-6 p-6 bg-slate-50 rounded-lg border-2 border-primary-200 shadow-md">
           <h3 className="text-xl font-bold text-secondary-800 mb-5 flex items-center">
-            <span className="text-2xl mr-2">{editingUser ? '✏️' : '➕'}</span>
+            <span className="text-2xl mr-2">{editingUser ? '' : ''}</span>
             {editingUser ? 'Edit User' : 'Create New User'}
           </h3>
           <form onSubmit={editingUser ? handleUpdateUser : handleCreateUser} className="space-y-4">
@@ -208,15 +208,15 @@ const UserManagement = ({ users, teams, onUserUpdated, allowRoleCreation = false
               <button
                 type="button"
                 onClick={cancelEdit}
-                className="px-6 py-3 bg-secondary-200 hover:bg-secondary-300 text-secondary-800 rounded-xl font-semibold shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300"
+                className="px-6 py-3 bg-secondary-200 hover:bg-secondary-300 text-secondary-800 rounded-lg font-semibold shadow-md hover:shadow-sm  transition-all duration-300"
               >
-                ❌ Cancel
+                Cancel
               </button>
               <button
                 type="submit"
-                className="px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                className="px-6 py-3 bg-primary-700 text-white rounded-lg font-semibold shadow-sm  transition-all duration-300"
               >
-                {editingUser ? '💾 Update User' : '🚀 Create User'}
+                {editingUser ? 'Update User' : 'Create User'}
               </button>
             </div>
           </form>
@@ -224,9 +224,9 @@ const UserManagement = ({ users, teams, onUserUpdated, allowRoleCreation = false
       )}
 
       {/* Users Table */}
-      <div className="overflow-x-auto rounded-xl border border-primary-200">
+      <div className="overflow-x-auto rounded-lg border border-primary-200">
         <table className="min-w-full divide-y divide-primary-200">
-          <thead className="bg-gradient-to-r from-primary-100 to-primary-50">
+          <thead className="bg-slate-50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Name
@@ -263,13 +263,13 @@ const UserManagement = ({ users, teams, onUserUpdated, allowRoleCreation = false
                     onClick={() => startEdit(user)}
                     className="text-primary-600 hover:text-primary-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-primary-50 transition-all duration-300"
                   >
-                    ✏️ Edit
+                    Edit
                   </button>
                   <button
                     onClick={() => handleDeleteUser(user._id)}
                     className="text-red-600 hover:text-red-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-red-50 transition-all duration-300"
                   >
-                    🗑️ Delete
+                    Delete
                   </button>
                 </td>
               </tr>

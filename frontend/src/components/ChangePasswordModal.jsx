@@ -76,10 +76,9 @@ const ChangePasswordModal = ({ onSuccess }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full border border-primary-200">
+      <div className="bg-white rounded-lg shadow-md p-8 max-w-md w-full border border-primary-200">
         <div className="text-center mb-6">
-          <div className="text-5xl mb-4">🔐</div>
-          <h2 className="text-2xl font-bold text-secondary-800 mb-2">Change Your Password</h2>
+                    <h2 className="text-2xl font-bold text-secondary-800 mb-2">Change Your Password</h2>
           <p className="text-secondary-600 text-sm">
             Your password has been reset by the administrator. Please set a new password to continue.
           </p>
@@ -87,7 +86,7 @@ const ChangePasswordModal = ({ onSuccess }) => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              🔒 Current Password (Temporary Password)
+              Current Password (Temporary Password)
             </label>
             <input
               type="password"
@@ -95,7 +94,7 @@ const ChangePasswordModal = ({ onSuccess }) => {
               value={formData.oldPassword}
               onChange={handleChange}
               required
-              className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 transition-all duration-300 bg-white ${
+              className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 transition-all duration-300 bg-white ${
                 errors.oldPassword
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                   : 'border-primary-200 focus:ring-primary-500 focus:border-primary-500'
@@ -108,7 +107,7 @@ const ChangePasswordModal = ({ onSuccess }) => {
           </div>
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              🔑 New Password
+              New Password
             </label>
             <input
               type="password"
@@ -116,7 +115,7 @@ const ChangePasswordModal = ({ onSuccess }) => {
               value={formData.newPassword}
               onChange={handleChange}
               required
-              className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 transition-all duration-300 bg-white ${
+              className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 transition-all duration-300 bg-white ${
                 errors.newPassword
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                   : 'border-primary-200 focus:ring-primary-500 focus:border-primary-500'
@@ -129,7 +128,7 @@ const ChangePasswordModal = ({ onSuccess }) => {
           </div>
           <div>
             <label className="block text-sm font-semibold text-secondary-700 mb-2">
-              🔑 Confirm New Password
+              Confirm New Password
             </label>
             <input
               type="password"
@@ -137,7 +136,7 @@ const ChangePasswordModal = ({ onSuccess }) => {
               value={formData.confirmPassword}
               onChange={handleChange}
               required
-              className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 transition-all duration-300 bg-white ${
+              className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 transition-all duration-300 bg-white ${
                 errors.confirmPassword
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
                   : 'border-primary-200 focus:ring-primary-500 focus:border-primary-500'
@@ -151,15 +150,14 @@ const ChangePasswordModal = ({ onSuccess }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="w-full bg-primary-700 text-white py-3 rounded-lg font-semibold shadow-sm  hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
           >
             {loading ? (
               <span className="flex items-center justify-center">
-                <span className="animate-spin mr-2">⏳</span>
-                Changing Password...
+                                Changing Password...
               </span>
             ) : (
-              '✅ Change Password'
+              'Change Password'
             )}
           </button>
         </form>

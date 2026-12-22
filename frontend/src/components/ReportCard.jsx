@@ -27,7 +27,7 @@ const ReportCard = ({ report }) => {
   return (
     <Link
       to={`/reports/${report._id}`}
-      className="block bg-white/90 backdrop-blur-sm rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 p-6 border border-primary-100 group"
+      className="block bg-white/90 backdrop-blur-sm rounded-lg shadow-sm transition-all duration-300  p-6 border border-primary-100 group"
     >
       <div className="flex justify-between items-start mb-3">
         <h3 className="text-lg font-bold text-secondary-800 truncate flex-1 group-hover:text-primary-600 transition-colors">
@@ -46,7 +46,7 @@ const ReportCard = ({ report }) => {
       <div className="space-y-1 text-sm text-gray-600 mb-3">
         {report.address && (
           <p className="truncate">
-            📍 {report.address}
+            {report.address}
           </p>
         )}
         <p>
@@ -61,19 +61,19 @@ const ReportCard = ({ report }) => {
       </div>
 
       {report.images && report.images.length > 0 && (
-        <div className="mb-4 overflow-hidden rounded-xl">
+        <div className="mb-4 overflow-hidden rounded-lg">
           <img
             src={report.images[0].url}
             alt="Report"
-            className="w-full h-40 object-cover group-hover:scale-110 transition-transform duration-300"
+            className="w-full h-40 object-cover transition-transform duration-300"
           />
         </div>
       )}
 
       <div className="flex justify-between items-center text-xs text-secondary-500 pt-3 border-t border-primary-100">
-        <span className="font-medium">📅 {new Date(report.createdAt).toLocaleDateString()}</span>
+        <span className="font-medium">{new Date(report.createdAt).toLocaleDateString()}</span>
         {(isAdmin || isWorker) && report.assignedTeam && (
-          <span className="font-semibold text-primary-600">👷 Team: {report.assignedTeam.name}</span>
+          <span className="font-semibold text-primary-600">Team: {report.assignedTeam.name}</span>
         )}
       </div>
     </Link>
