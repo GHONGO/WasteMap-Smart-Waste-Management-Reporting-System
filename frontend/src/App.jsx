@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import DemoModeBanner from './components/DemoModeBanner';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Home from './pages/Home';
@@ -39,6 +40,7 @@ const AppRoutes = () => {
   return (
     <Router>
       <Navbar />
+      <DemoModeBanner />
       {mustChangePassword && isAuthenticated && (
         <ChangePasswordModal onSuccess={handlePasswordChangeSuccess} />
       )}

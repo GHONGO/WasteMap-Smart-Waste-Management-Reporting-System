@@ -1,6 +1,6 @@
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import api from '../services/api';
+import { reportService } from '../services/reportService';
 
 const steps = ['pending', 'assigned', 'in-progress', 'completed'];
 const labels = ['Reported', 'Assigned', 'Being cleaned', 'Cleared'];
@@ -12,11 +12,8 @@ const ReportProgress = ({ report, onDone }) => {
   const complete = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    const body = new FormData();
-    body.append('status', 'completed');
-    body.append('after', file);
     try {
-      await api.put(`/reports/${report._id}/status`, body, { headers: { 'Content-Type': 'multipart/form-data' } });
+      await reportService.updateReportStatus(report._id, 'completed', undefined, file);
       toast.success('Marked as cleared');
       onDone();
     } catch (error) {
