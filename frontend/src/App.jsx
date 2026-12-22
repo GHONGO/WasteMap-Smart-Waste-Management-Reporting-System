@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import MapView from './pages/MapView';
 import Reports from './pages/Reports';
 import ReportDetail from './pages/ReportDetail';
+import Coordinator from './pages/Coordinator';
 import Dashboard from './pages/Dashboard';
 import SuperAdmin from './pages/SuperAdmin';
 import PrivateRoute from './components/PrivateRoute';
@@ -82,10 +83,11 @@ const AppRoutes = () => {
           path="/dashboard"
           element={
             <PrivateRoute adminOnly>
-              <Dashboard />
+              <Coordinator />
             </PrivateRoute>
           }
         />
+        <Route path="/dashboard/manage" element={<PrivateRoute adminOnly><Dashboard /></PrivateRoute>} />
         <Route
           path="/superadmin"
           element={

@@ -1,3 +1,4 @@
+import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -8,7 +9,8 @@ const steps = [
 ];
 
 const Home = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, login } = useAuth();
+  const demo = (who) => login({ email: `${who}@demo.wastemap`, password: 'demo1234' }).catch(() => toast.error('Demo is not available'));
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
@@ -20,6 +22,13 @@ const Home = () => {
           {isAuthenticated ? 'View reports' : 'Log in'}
         </Link>
       </div>
+      {!isAuthenticated && import.meta.env.VITE_DEMO === 'true' && (
+        <p className="mt-4 text-sm text-slate-600">
+          Try the demo as a{' '}
+          <button type="button" className="font-semibold text-primary-700 underline" onClick={() => demo('resident')}>resident</button>{' '}or{' '}
+          <button type="button" className="font-semibold text-primary-700 underline" onClick={() => demo('coordinator')}>coordinator</button>
+        </p>
+      )}
       <ol className="mt-16 grid gap-8 border-t border-slate-200 pt-10 sm:grid-cols-3">
         {steps.map(([title, text], i) => (
           <li key={title}>

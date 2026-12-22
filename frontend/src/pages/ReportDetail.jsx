@@ -1,3 +1,4 @@
+import ReportProgress from '../components/ReportProgress';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -138,6 +139,7 @@ const ReportDetail = () => {
         >
           <span className="mr-2 group-hover:-translate-x-1 transition-transform">←</span> Back to Reports
         </button>
+        <ReportProgress report={report} onDone={loadReport} />
 
         <div className="bg-white/90 backdrop-blur-sm rounded-lg shadow-md p-8 border border-primary-200">
           <div className="flex justify-between items-start mb-6">

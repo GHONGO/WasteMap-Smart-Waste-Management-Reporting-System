@@ -3,12 +3,12 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
-  const { isAuthenticated, logout, isSuperAdmin, isMunicipal } = useAuth();
+  const { isAuthenticated, logout, isMunicipal } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   const links = isAuthenticated
-    ? [['/map', 'Map'], ['/reports', 'My reports'], isMunicipal && ['/dashboard', 'Dashboard'], isSuperAdmin && ['/superadmin', 'Super admin']].filter(Boolean)
+    ? [['/map', 'Map'], ['/reports', 'My reports'], isMunicipal && ['/dashboard', 'Dashboard']].filter(Boolean)
     : [['/login', 'Log in'], ['/register', 'Register']];
 
   const linkClass = ({ isActive }) =>
