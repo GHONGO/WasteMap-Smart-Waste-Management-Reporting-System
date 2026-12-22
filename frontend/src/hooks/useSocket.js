@@ -9,6 +9,7 @@ export const useSocket = () => {
 
   useEffect(() => {
     const newSocket = io(SOCKET_URL, {
+      auth: { token: localStorage.getItem('token') },
       transports: ['websocket', 'polling'],
     });
 

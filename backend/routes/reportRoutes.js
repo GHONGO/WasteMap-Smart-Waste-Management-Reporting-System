@@ -15,7 +15,7 @@ const router = express.Router();
 router.get('/', protect, getReports);
 router.get('/nearby', protect, getNearbyReports);
 router.get('/:id', protect, getReportById);
-router.post('/', protect, createReport);
+router.post('/', protect, upload.array('images', 3), createReport);
 router.put('/:id/status', protect, adminOrWorker, updateReportStatus);
 router.put('/:id/assign', protect, admin, assignReport);
 

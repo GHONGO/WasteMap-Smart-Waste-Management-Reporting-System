@@ -39,7 +39,7 @@ const Dashboard = () => {
       if (data.route && data.route.length > 0) {
         toast.success(`Routes optimized! Found ${data.totalReports} reports to process.`);
       } else {
-        toast.info('No pending reports found to optimize.');
+        toast('No pending reports found to optimize.');
       }
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to optimize routes');

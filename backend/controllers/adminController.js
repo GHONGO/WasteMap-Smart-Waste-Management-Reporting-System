@@ -150,6 +150,11 @@ export const updateUser = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
+    const protectedRole = ['admin', 'superadmin'].includes(user?.role);
+    if (protectedRole && req.user.role !== 'superadmin' && req.params.id !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Only superadmin can change admin or superadmin users' });
+    }
+
     // Don't allow updating the admin user's own role (security measure)
     if (req.params.id === req.user._id.toString() && role && role !== req.user.role) {
       return res.status(403).json({ message: 'You cannot change your own role' });
@@ -206,6 +211,11 @@ export const deleteUser = async (req, res) => {
     const user = await User.findById(req.params.id);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
+    }
+
+    const protectedRole = ['admin', 'superadmin'].includes(user?.role);
+    if (protectedRole && req.user.role !== 'superadmin' && req.params.id !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Only superadmin can change admin or superadmin users' });
     }
 
     await User.findByIdAndDelete(req.params.id);
@@ -296,14 +306,12 @@ export const optimizeRoutes = async (req, res) => {
     const reports = await Report.find({
       status: { $in: ['pending', 'assigned'] },
       ...(teamId ? { assignedTeam: teamId } : {}),
-    })
-      .sort({ priority: -1, createdAt: 1 })
-      .limit(parseInt(maxReports));
+    }).sort({ createdAt: 1 });
 
     // Simple optimization: sort by distance from a central point
     // In production, use a proper TSP solver
-    const centerLat = req.query.centerLat || 0;
-    const centerLng = req.query.centerLng || 0;
+    const centerLat = req.query.centerLat || -1.2921;
+    const centerLng = req.query.centerLng || 36.8219;
 
     const reportsWithDistance = reports.map((report) => ({
       report,
@@ -324,7 +332,7 @@ export const optimizeRoutes = async (req, res) => {
       return a.distance - b.distance;
     });
 
-    const optimizedRoute = reportsWithDistance.map((item) => ({
+    const optimizedRoute = reportsWithDistance.slice(0, parseInt(maxReports)).map((item) => ({
       reportId: item.report._id,
       location: item.report.location.coordinates,
       priority: item.report.priority,

@@ -1,9 +1,13 @@
+import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
+import jwt from 'jsonwebtoken';
+import User from './models/User.js';
+import Report from './models/Report.js';
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
@@ -32,7 +36,19 @@ app.use(express.urlencoded({ extended: true }));
 connectDB();
 
 // Socket.io connection handling
+io.use(async (socket, next) => {
+  try {
+    const { id } = jwt.verify(socket.handshake.auth?.token, process.env.JWT_SECRET);
+    socket.user = await User.findById(id).select('role');
+    next(socket.user ? undefined : new Error('Not authorized'));
+  } catch {
+    next(new Error('Not authorized'));
+  }
+});
+
 io.on('connection', (socket) => {
+  socket.join(`user-${socket.user._id}`);
+  if (socket.user.role !== 'citizen') socket.join('staff');
   console.log('User connected:', socket.id);
 
   socket.on('disconnect', () => {
@@ -40,8 +56,9 @@ io.on('connection', (socket) => {
   });
 
   // Join room for specific report updates
-  socket.on('join-report', (reportId) => {
-    socket.join(`report-${reportId}`);
+  socket.on('join-report', async (reportId) => {
+    const own = socket.user.role !== 'citizen' || await Report.exists({ _id: reportId, reporter: socket.user._id }).catch(() => null);
+    if (own) socket.join(`report-${reportId}`);
   });
 
   // Leave room

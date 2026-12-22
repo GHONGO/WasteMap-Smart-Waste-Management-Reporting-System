@@ -2,7 +2,12 @@ import api from './api';
 
 export const reportService = {
   createReport: async (reportData) => {
-    const response = await api.post('/reports', reportData);
+    const body = new FormData();
+    Object.entries(reportData).forEach(([key, value]) => {
+      if (key === 'images') value.forEach((file) => body.append('images', file));
+      else body.append(key, value);
+    });
+    const response = await api.post('/reports', body, { headers: { 'Content-Type': 'multipart/form-data' } });
     return response.data;
   },
 

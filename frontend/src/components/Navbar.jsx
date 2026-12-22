@@ -13,8 +13,8 @@ const Navbar = () => {
   return (
     <nav className="bg-white/80 backdrop-blur-md border-b border-primary-200/50 shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center space-x-8">
+        <div className="flex flex-wrap justify-between items-center gap-2 py-3">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link to="/" className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-primary-500 bg-clip-text text-transparent hover:from-primary-700 hover:to-primary-600 transition-all duration-300">
               🗑️ WasteMap
             </Link>
@@ -54,7 +54,7 @@ const Navbar = () => {
           <div className="flex items-center space-x-4">
             {isAuthenticated ? (
               <>
-                <span className="text-secondary-600 text-sm font-medium bg-secondary-50 px-3 py-1.5 rounded-full">
+                <span className="hidden sm:inline text-secondary-600 text-sm font-medium bg-secondary-50 px-3 py-1.5 rounded-full">
                   👤 {user?.name} <span className={`font-semibold ${
                     user?.role === 'superadmin' ? 'text-purple-600' :
                     user?.role === 'admin' ? 'text-blue-600' :

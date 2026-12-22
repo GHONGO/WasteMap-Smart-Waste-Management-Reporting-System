@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, CircleMarker, Popup, useMapEvents } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import ReportForm from '../components/ReportForm';
 import { reportService } from '../services/reportService';
@@ -137,7 +137,7 @@ const MapView = () => {
       </div>
 
       {showForm && (
-        <div className="absolute top-20 left-4 z-[1000] w-96 max-h-[80vh] overflow-y-auto bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-primary-200">
+        <div className="absolute top-24 left-2 right-2 sm:right-auto sm:left-4 z-[1000] sm:w-96 max-h-[70vh] overflow-y-auto bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-primary-200">
           <ReportForm
             onSubmit={handleSubmitReport}
             onCancel={() => {
@@ -184,9 +184,11 @@ const MapView = () => {
         )}
         
         {reports.map((report) => (
-          <Marker
+          <CircleMarker
             key={report._id}
-            position={[report.location.coordinates[1], report.location.coordinates[0]]}
+            center={[report.location.coordinates[1], report.location.coordinates[0]]}
+            radius={10}
+            pathOptions={{ color: '#fff', weight: 2, fillOpacity: 1, fillColor: getStatusColor(report.status) }}
           >
             <Popup>
               <div className="p-2">
@@ -195,14 +197,14 @@ const MapView = () => {
                   {report.description.length > 50 && '...'}
                 </h3>
                 <p className="text-sm text-gray-600">
-                  Status: <span className={`font-medium text-${getStatusColor(report.status)}-600`}>{report.status}</span>
+                  Status: <span style={{ color: getStatusColor(report.status) }} className="font-medium">{report.status}</span>
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
                   {new Date(report.createdAt).toLocaleDateString()}
                 </p>
               </div>
             </Popup>
-          </Marker>
+          </CircleMarker>
         ))}
       </MapContainer>
     </div>

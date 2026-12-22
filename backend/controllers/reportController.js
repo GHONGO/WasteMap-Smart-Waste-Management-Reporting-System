@@ -1,12 +1,12 @@
 import Report from '../models/Report.js';
-import mongoose from 'mongoose';
+import { uploadToCloudinary } from '../utils/cloudinary.js';
 
 // @desc    Create a new report
 // @route   POST /api/reports
 // @access  Private
 export const createReport = async (req, res) => {
   try {
-    const { description, latitude, longitude, address, images, priority } = req.body;
+    const { description, latitude, longitude, address, priority } = req.body;
 
     if (!description) {
       return res.status(400).json({ message: 'Please provide description' });
@@ -19,6 +19,8 @@ export const createReport = async (req, res) => {
       });
     }
 
+    const images = await Promise.all((req.files || []).map(uploadToCloudinary));
+
     const report = await Report.create({
       reporter: req.user._id,
       description,
@@ -27,7 +29,7 @@ export const createReport = async (req, res) => {
         coordinates: [parseFloat(longitude), parseFloat(latitude)],
       },
       address: address || '',
-      images: images || [],
+      images,
       priority: priority || 'medium',
     });
 
@@ -39,7 +41,7 @@ export const createReport = async (req, res) => {
     // Emit socket event
     const io = req.app.get('io');
     if (io) {
-      io.emit('new-report', populatedReport);
+      io.to('staff').to(`user-${req.user._id}`).emit('new-report', populatedReport);
     }
 
     res.status(201).json(populatedReport);
@@ -147,7 +149,7 @@ export const updateReportStatus = async (req, res) => {
     const io = req.app.get('io');
     if (io) {
       io.to(`report-${req.params.id}`).emit('report-updated', populatedReport);
-      io.emit('report-status-changed', { id: req.params.id, status });
+      io.to('staff').to(`user-${report.reporter}`).emit('report-status-changed', { id: req.params.id, status });
     }
 
     res.json(populatedReport);

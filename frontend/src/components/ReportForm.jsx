@@ -82,7 +82,8 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
           latitude: lat,
           longitude: lon,
         }));
-        toast.success('📍 Location found on map!');
+        toast.success('Location found');
+        return { latitude: lat, longitude: lon };
       } else {
         toast.error('Address not found. Please try a different address or use map pinning.');
       }
@@ -125,23 +126,10 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
   };
 
   const handleImageChange = (e) => {
-    const files = Array.from(e.target.files);
-    const imagePromises = files.map((file) => {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          resolve(event.target.result);
-        };
-        reader.readAsDataURL(file);
-      });
-    });
-
-    Promise.all(imagePromises).then((base64Images) => {
-      setFormData({
-        ...formData,
-        images: [...formData.images, ...base64Images],
-      });
-    });
+    const files = Array.from(e.target.files).filter((file) => file.size <= 5 * 1024 * 1024);
+    if (files.length < e.target.files.length) toast.error('Each photo must be under 5 MB');
+    setFormData((prev) => ({ ...prev, images: [...prev.images, ...files].slice(0, 3) }));
+    e.target.value = '';
   };
 
   const removeImage = (index) => {
@@ -153,7 +141,8 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+    let found = null;
+
     if (!formData.description) {
       toast.error('Please provide a description');
       return;
@@ -165,15 +154,9 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
         toast.error('Please enter an address or use map pinning');
         return;
       }
-      // If address provided but no coordinates, try to geocode
       if (!formData.latitude || !formData.longitude) {
-        await geocodeAddress(formData.address);
-        // Wait a bit for geocoding to complete
-        await new Promise(resolve => setTimeout(resolve, 500));
-        if (!formData.latitude || !formData.longitude) {
-          toast.error('Could not find location for this address. Please try a different address or use map pinning.');
-          return;
-        }
+        found = await geocodeAddress(formData.address);
+        if (!found) return;
       }
     } else if (locationMethod === 'map') {
       if (!formData.latitude || !formData.longitude) {
@@ -184,7 +167,7 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
 
     setLoading(true);
     try {
-      await onSubmit(formData);
+      await onSubmit({ ...formData, ...found });
       toast.success('Report submitted successfully!');
       setFormData({
         description: '',
@@ -274,7 +257,7 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
             )}
             {formData.latitude && formData.longitude && (
               <p className="text-sm text-green-600 mt-2">
-                ✅ Location found: {formData.latitude.toFixed(4)}, {formData.longitude.toFixed(4)}
+                ✅ Location found: {Number(formData.latitude).toFixed(4)}, {Number(formData.longitude).toFixed(4)}
               </p>
             )}
           </div>
@@ -343,7 +326,7 @@ const ReportForm = ({ onSubmit, onCancel, initialLocation }) => {
           <div className="mt-3 grid grid-cols-3 gap-3">
             {formData.images.map((img, index) => (
               <div key={index} className="relative group">
-                <img src={img} alt={`Preview ${index}`} className="w-full h-28 object-cover rounded-xl shadow-md" />
+                <img src={URL.createObjectURL(img)} alt={`Preview ${index}`} className="w-full h-28 object-cover rounded-xl shadow-md" />
                 <button
                   type="button"
                   onClick={() => removeImage(index)}
