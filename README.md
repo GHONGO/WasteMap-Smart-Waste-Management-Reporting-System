@@ -228,8 +228,6 @@ WasteMap/
 │   ├── middleware/
 │   │   ├── authMiddleware.js    # JWT authentication & role-based authorization
 │   │   └── rateLimit.js         # Authentication request rate limiting
-│   ├── scripts/
-│   │   └── seed-demo.js         # Optional MongoDB demo dataset
 │   ├── utils/
 │   │   ├── cloudinary.js        # Image upload configuration
 │   │   └── generateToken.js     # JWT token generation
@@ -242,7 +240,6 @@ WasteMap/
 │   │   │   ├── ReportForm.jsx   # Report creation form
 │   │   │   ├── ReportCard.jsx   # Report display card
 │   │   │   ├── ReportProgress.jsx # Report lifecycle display
-│   │   │   ├── DemoModeBanner.jsx # Local-only demo notice and reset
 │   │   │   ├── PrivateRoute.jsx # Protected route wrapper
 │   │   │   ├── UserManagement.jsx # User management component
 │   │   │   └── ChangePasswordModal.jsx # Password change modal
@@ -262,8 +259,7 @@ WasteMap/
 │   │   │   ├── api.js           # Axios instance
 │   │   │   ├── authService.js  # Auth API calls
 │   │   │   ├── reportService.js # Report API calls
-│   │   │   ├── adminService.js # Admin API calls
-│   │   │   └── demoService.js # Opt-in local demo data and mock services
+│   │   │   └── adminService.js # Admin API calls
 │   │   ├── hooks/
 │   │   │   └── useSocket.js     # Socket.io hook
 │   │   ├── App.jsx              # Main app component
@@ -309,22 +305,10 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 The frontend template is named `frontend/env.example`. Copy it to `frontend/.env.local`:
 
 ```env
-VITE_DEMO_MODE=false
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Set `VITE_DEMO_MODE=true` to explore the UI without starting the backend or configuring MongoDB. In that mode, authentication, reports, team/user management, route estimates, and dashboard data use browser-local sample data. They are not sent to an API or database. A demo banner in the app can reset local demo changes. Uploaded images and live Socket.IO updates are not persisted in offline demo mode; map tiles and address geocoding still use OpenStreetMap services and need an internet connection.
-
-The demo accounts all use password `demo1234`:
-
-| Role | Email |
-|---|---|
-| Resident | `resident@demo.wastemap` |
-| Coordinator | `coordinator@demo.wastemap` |
-| Worker | `worker.a@demo.wastemap` |
-| Superadmin | `superadmin@demo.wastemap` |
-
-This is a UI/demo convenience, not secure authentication. Do not deploy the frontend with demo mode enabled or enter real personal data while using it.
+The frontend defaults to the local API URL above. Set `VITE_API_URL` if the backend runs elsewhere.
 
 ---
 
@@ -404,26 +388,7 @@ npm --prefix frontend install
 npm --prefix frontend run dev
 ```
 
-The frontend runs on `http://localhost:5173`. To work offline, create `frontend/.env.local` with `VITE_DEMO_MODE=true`, then restart Vite. To use the API instead, set it to `false` and configure the backend first.
-
-### Optional: Seed a Disposable MongoDB Demo Database
-
-This is separate from the frontend-only demo mode. The database seeder requires MongoDB and only runs when `DEMO_SEED=true` and the database name contains `demo`. Never point it at production:
-
-```bash
-cd backend
-MONGODB_URI=mongodb://127.0.0.1:27017/wastemap-demo DEMO_SEED=true node scripts/seed-demo.js
-```
-
-Demo accounts use the password `demo1234`:
-
-- `resident@demo.wastemap`
-- `coordinator@demo.wastemap`
-- `worker.a@demo.wastemap`
-- `worker.b@demo.wastemap`
-- `superadmin@demo.wastemap`
-
-The seed creates two cleanup teams and reports across pending, assigned, in-progress, completed, and cancelled statuses. Rerunning it refreshes its demo records without deleting other reports.
+The frontend runs on `http://localhost:5173` and uses the backend API. Configure MongoDB and the required backend environment variables before signing in or using report and administration features.
 
 ### Step 4: Create Initial Users
 
@@ -654,7 +619,7 @@ Then open your browser and navigate to `http://localhost:5173`
 
 | Path | Access | Screen |
 |---|---|---|
-| `/` | Public | Landing page and local demo account shortcuts |
+| `/` | Public | Landing page |
 | `/login`, `/register` | Public | Sign-in and citizen registration |
 | `/map` | Signed in | Waste report map and report form |
 | `/reports` | Signed in | Current user's reports (staff can view all) |
@@ -685,15 +650,13 @@ The application features a **modern, eco-friendly design** with:
 
 ---
 
-## 🔄 Real-time Features (Backend Mode)
+## 🔄 Real-time Features
 
-When connected to the backend, the application uses **Socket.io** for real-time updates:
+The application uses **Socket.io** for real-time updates:
 - ✅ New reports appear instantly on the map
 - ✅ Status changes broadcast to all connected clients
 - ✅ Report updates visible in real-time without refresh
 - ✅ Live notifications for report assignments
-
-Socket.IO is intentionally not connected while `VITE_DEMO_MODE=true`; demo data is browser-local and has no backend to broadcast changes.
 
 ---
 

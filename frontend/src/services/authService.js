@@ -1,9 +1,7 @@
 import api from './api';
-import { demoAuth, isDemoMode } from './demoService';
 
 export const authService = {
   register: async (userData) => {
-    if (isDemoMode) return demoAuth.register(userData);
     const response = await api.post('/auth/register', userData);
     if (response.data.token) {
       localStorage.setItem('token', response.data.token);
@@ -13,7 +11,6 @@ export const authService = {
   },
 
   login: async (credentials) => {
-    if (isDemoMode) return demoAuth.login(credentials);
     try {
       console.log('authService: Attempting login with:', credentials.email);
       const response = await api.post('/auth/login', credentials);
@@ -39,7 +36,6 @@ export const authService = {
   },
 
   getCurrentUser: async () => {
-    if (isDemoMode) return demoAuth.me();
     const response = await api.get('/auth/me');
     return response.data;
   },
@@ -54,13 +50,11 @@ export const authService = {
   },
 
   requestPasswordReset: async (email) => {
-    if (isDemoMode) return demoAuth.requestPasswordReset(email);
     const response = await api.post('/auth/request-password-reset', { email });
     return response.data;
   },
 
   changePassword: async (oldPassword, newPassword) => {
-    if (isDemoMode) return demoAuth.changePassword(oldPassword, newPassword);
     const response = await api.post('/auth/change-password', { oldPassword, newPassword });
     return response.data;
   },
